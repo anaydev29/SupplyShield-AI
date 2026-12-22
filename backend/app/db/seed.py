@@ -32,6 +32,9 @@ from app.models import (
     Warehouse,
     WarehouseCapacity,
 )
+from app.security.passwords import hash_password
+
+DEMO_ADMIN_PASSWORD = "DemoPass123!"
 
 
 def _get_or_create_org(db: Session, slug: str, name: str, region: str) -> Organization:
@@ -57,16 +60,26 @@ def _get_or_create_product(db: Session, **kwargs) -> Product:
 def seed_demo_data(db: Session) -> dict[str, int]:
     """Populate repeatable synthetic demo records and return entity counts."""
     org_a = _get_or_create_org(db, "bihar-agri-coop-demo", "Bihar Agri Co-op (DEMO)", "Bihar")
-    _get_or_create_org(db, "patna-logistics-demo", "Patna Fresh Logistics (DEMO)", "Bihar")
+    org_b = _get_or_create_org(db, "patna-logistics-demo", "Patna Fresh Logistics (DEMO)", "Bihar")
 
-    # Demo user (password hash placeholder — Stage 4 replaces with Argon2 auth flow)
-    if not db.scalar(select(User).where(User.email == "ops-admin@supplyshield.local")):
+    # Local-only demo accounts using Argon2id hashing (never reuse in production).
+    if not db.scalar(select(User).where(User.email == "ops-admin@supplyshield.example.com")):
         db.add(
             User(
                 organization_id=org_a.id,
-                email="ops-admin@supplyshield.local",
-                full_name="Demo Ops Admin",
-                hashed_password="DEMO_NOT_FOR_LOGIN_STAGE4_REPLACES",
+                email="ops-admin@supplyshield.example.com",
+                full_name="Demo Ops Admin (Org A)",
+                hashed_password=hash_password(DEMO_ADMIN_PASSWORD),
+                role=UserRole.OPS_ADMIN,
+            )
+        )
+    if not db.scalar(select(User).where(User.email == "patna-admin@supplyshield.example.com")):
+        db.add(
+            User(
+                organization_id=org_b.id,
+                email="patna-admin@supplyshield.example.com",
+                full_name="Demo Ops Admin (Org B)",
+                hashed_password=hash_password(DEMO_ADMIN_PASSWORD),
                 role=UserRole.OPS_ADMIN,
             )
         )
