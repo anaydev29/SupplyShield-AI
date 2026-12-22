@@ -8,6 +8,12 @@ SupplyShield AI is currently in pre-release development (`v0.1.0`). Security fix
 | :--- | :---: |
 | `main` (v0.1.x dev) | Yes |
 
+## Implemented Controls (`v0.1.0` Stage 4)
+- **Password hashing:** Argon2id (`argon2-cffi`) with baseline strength validation.
+- **Tokens:** Signed JWT access/refresh tokens (`PyJWT`) with strict `type` enforcement and claim checks.
+- **RBAC & tenant isolation:** Role guards (`require_roles`) plus mandatory `assert_same_organization` checks across org/user endpoints.
+- **Audit trail:** Append-only `audit_logs` entries for registration, login, failed login, password changes, user creation, role updates, and status updates.
+
 ## Reporting a Vulnerability
 
 **Please do not report security vulnerabilities through public GitHub issues.**
