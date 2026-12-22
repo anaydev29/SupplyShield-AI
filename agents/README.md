@@ -1,3 +1,9 @@
-# `agents` — LangGraph Multi-Agent Orchestrator & FastMCP Tools
+# `agents` — LangGraph Multi-Agent Orchestrator & MCP Tools
 
-Planned for **Stage 8–9 & 11**: Master Supervisor + 6 core MVP agents (Shipment & IoT Monitoring, Spoilage Risk, Warehouse Discovery, Buyer Matching, Route Optimization, Rescue Planning & Verification), Postgres checkpointing, `interrupt()` human approval gate, grounding validator, and optional FastMCP tool servers.
+Implemented **Stages 8 & 11**:
+- `state.py` — Typed `ShipmentRescueState` shared contract
+- `llm_provider.py` — Mock-first `NarrativeLLMProvider` (+ optional local Ollama)
+- `grounding.py` — Anti-hallucination validator rejecting unverified IDs or safety guarantees
+- `nodes.py` & `graph.py` — 6 core MVP agents + `interrupt_before=["human_approval"]` HITL checkpoint pause
+- `mcp_server.py` — 6-tool custom MCP registry + optional `FastMCP` server wrapper
+- `observability.py` — Zero-overhead hook ready for self-hosted MIT Langfuse
