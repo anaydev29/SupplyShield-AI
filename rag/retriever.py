@@ -48,7 +48,11 @@ class LocalGuidanceRetriever:
 
         scored: list[tuple[float, DocumentChunk]] = []
         for chunk, tokens in zip(self.chunks, self._doc_tokens, strict=True):
-            if product_norm and chunk.product_hint != "general" and product_norm not in chunk.product_hint:
+            if (
+                product_norm
+                and chunk.product_hint != "general"
+                and product_norm not in chunk.product_hint
+            ):
                 continue
             if not tokens:
                 continue

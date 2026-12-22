@@ -108,7 +108,12 @@ async def ingest_telemetry_endpoint(
     current_user: User = Depends(require_roles(UserRole.OPS_ADMIN, UserRole.TRANSPORTER)),
     db: Session = Depends(get_db),
 ) -> TelemetryIngestResponse:
-    result = ingest_shipment_telemetry(db, actor=current_user, shipment_id=shipment_id, payload=payload)
+    result = ingest_shipment_telemetry(
+        db,
+        actor=current_user,
+        shipment_id=shipment_id,
+        payload=payload,
+    )
     await telemetry_hub.broadcast(
         current_user.organization_id,
         {

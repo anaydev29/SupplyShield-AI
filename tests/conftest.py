@@ -43,7 +43,10 @@ def db_session(temp_db_url: str) -> Generator[Session, None, None]:
 
 
 @pytest.fixture()
-def client(db_session: Session, monkeypatch: pytest.MonkeyPatch) -> Generator[TestClient, None, None]:
+def client(
+    db_session: Session,
+    monkeypatch: pytest.MonkeyPatch,
+) -> Generator[TestClient, None, None]:
     monkeypatch.setenv("APP_ENV", "test")
     get_settings.cache_clear()
     app = create_app()

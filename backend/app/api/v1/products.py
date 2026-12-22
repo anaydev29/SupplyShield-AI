@@ -36,7 +36,10 @@ def create_product(
     db: Session = Depends(get_db),
 ) -> ProductResponse:
     if db.scalar(select(Product).where(Product.name == payload.name.strip())):
-        raise ConflictError("Product with this name already exists.", details={"name": payload.name})
+        raise ConflictError(
+            "Product with this name already exists.",
+            details={"name": payload.name},
+        )
     product = Product(**payload.model_dump())
     product.name = payload.name.strip()
     db.add(product)

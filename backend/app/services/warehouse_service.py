@@ -102,7 +102,10 @@ def find_nearby_warehouses(
         if cap is None or cap.available_capacity_kg < min_capacity_kg:
             continue
 
-        est_cost = round(wh.cost_per_kg_day_inr * max(min_capacity_kg, 0.0) * max(1, storage_days), 2)
+        est_cost = round(
+            wh.cost_per_kg_day_inr * max(min_capacity_kg, 0.0) * max(1, storage_days),
+            2,
+        )
         matches.append(
             WarehouseMatchResult(
                 warehouse_id=wh.id,

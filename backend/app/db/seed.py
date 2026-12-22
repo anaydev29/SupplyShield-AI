@@ -185,9 +185,36 @@ def seed_demo_data(db: Session) -> dict[str, int]:
         )
 
     warehouses_spec = [
-        ("Patna Cool Hub A (DEMO)", "Patna", 25.6207, 85.1719, TempZone.COOL, 0.84, 8000.0, 6000.0),
-        ("Hajipur Agri Store (DEMO)", "Hajipur", 25.6858, 85.2146, TempZone.COOL, 0.72, 10000.0, 3500.0),
-        ("Danapur Chilled Vault (DEMO)", "Danapur", 25.6254, 85.0445, TempZone.CHILLED, 1.15, 4000.0, 2200.0),
+        (
+            "Patna Cool Hub A (DEMO)",
+            "Patna",
+            25.6207,
+            85.1719,
+            TempZone.COOL,
+            0.84,
+            8000.0,
+            6000.0,
+        ),
+        (
+            "Hajipur Agri Store (DEMO)",
+            "Hajipur",
+            25.6858,
+            85.2146,
+            TempZone.COOL,
+            0.72,
+            10000.0,
+            3500.0,
+        ),
+        (
+            "Danapur Chilled Vault (DEMO)",
+            "Danapur",
+            25.6254,
+            85.0445,
+            TempZone.CHILLED,
+            1.15,
+            4000.0,
+            2200.0,
+        ),
     ]
     for name, city, lat, lng, zone, cost, total_kg, avail_kg in warehouses_spec:
         wh = db.scalar(select(Warehouse).where(Warehouse.name == name))
@@ -216,10 +243,46 @@ def seed_demo_data(db: Session) -> dict[str, int]:
 
     # 4 demo buyers totaling 1,000 kg split demand (matching blueprint scenario)
     buyers_spec = [
-        ("Retailer A (DEMO)", "retailer", "Patna", 25.6093, 85.1235, 200.0, 24.0, CommitmentStatus.CONFIRMED),
-        ("Restaurant B (DEMO)", "restaurant", "Patna", 25.6119, 85.1440, 150.0, 26.0, CommitmentStatus.CONFIRMED),
-        ("Wholesaler C (DEMO)", "wholesaler", "Fatuha", 25.5123, 85.3025, 400.0, 21.0, CommitmentStatus.PENDING),
-        ("Processing Co D (DEMO)", "processor", "Bihta", 25.5620, 84.8726, 250.0, 19.5, CommitmentStatus.CONFIRMED),
+        (
+            "Retailer A (DEMO)",
+            "retailer",
+            "Patna",
+            25.6093,
+            85.1235,
+            200.0,
+            24.0,
+            CommitmentStatus.CONFIRMED,
+        ),
+        (
+            "Restaurant B (DEMO)",
+            "restaurant",
+            "Patna",
+            25.6119,
+            85.1440,
+            150.0,
+            26.0,
+            CommitmentStatus.CONFIRMED,
+        ),
+        (
+            "Wholesaler C (DEMO)",
+            "wholesaler",
+            "Fatuha",
+            25.5123,
+            85.3025,
+            400.0,
+            21.0,
+            CommitmentStatus.PENDING,
+        ),
+        (
+            "Processing Co D (DEMO)",
+            "processor",
+            "Bihta",
+            25.5620,
+            84.8726,
+            250.0,
+            19.5,
+            CommitmentStatus.CONFIRMED,
+        ),
     ]
     for name, btype, city, lat, lng, qty, price, status in buyers_spec:
         buyer = db.scalar(select(Buyer).where(Buyer.name == name))
@@ -239,7 +302,13 @@ def seed_demo_data(db: Session) -> dict[str, int]:
                 PurchaseOrder(
                     organization_id=org_a.id,
                     buyer_id=buyer.id,
-                    product_id=greens.id if btype == "restaurant" else tomato.id if btype != "processor" else potato.id,
+                    product_id=(
+                        greens.id
+                        if btype == "restaurant"
+                        else tomato.id
+                        if btype != "processor"
+                        else potato.id
+                    ),
                     requested_qty_kg=qty,
                     offered_price_per_kg_inr=price,
                     commitment_status=status,

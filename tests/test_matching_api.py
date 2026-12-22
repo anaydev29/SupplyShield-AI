@@ -98,7 +98,13 @@ def test_split_buyer_matching_1000kg_and_honest_shortfall(client: TestClient) ->
         b = client.post(
             "/api/v1/buyers",
             headers=_hdr(tok),
-            json={"name": name, "buyer_type": btype, "city": city, "latitude": lat, "longitude": lng},
+            json={
+                "name": name,
+                "buyer_type": btype,
+                "city": city,
+                "latitude": lat,
+                "longitude": lng,
+            },
         ).json()
         order = client.post(
             f"/api/v1/buyers/{b['id']}/orders",

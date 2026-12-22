@@ -120,7 +120,11 @@ def decide_rescue_case(
             f"Approved by: {actor.email}\n"
             "Note: Execute only after verifying live partner availability."
         )
-        for recipient in ("transporter@supplyshield.example.com", "stakeholders@supplyshield.example.com"):
+        recipients = (
+            "transporter@supplyshield.example.com",
+            "stakeholders@supplyshield.example.com",
+        )
+        for recipient in recipients:
             outcome = dispatcher.send(
                 channel=channel,
                 recipient=recipient,

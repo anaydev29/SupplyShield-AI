@@ -177,7 +177,8 @@ def rescue_planner_node(state: ShipmentRescueState) -> dict[str, Any]:
                 "title": f"Temporary Cold Storage: {best_wh['name']}",
                 "summary": (
                     f"Redirect {state.get('quantity_kg', 0):.0f} kg to {best_wh['name']} "
-                    f"({best_wh['distance_km']} km away, {best_wh['available_capacity_kg']:.0f} kg free)."
+                    f"({best_wh['distance_km']} km away, "
+                    f"{best_wh['available_capacity_kg']:.0f} kg free)."
                 ),
                 "estimated_cost_inr": float(best_wh.get("estimated_storage_cost_inr", 0.0)),
                 "relative_risk": "low",
@@ -195,7 +196,10 @@ def rescue_planner_node(state: ShipmentRescueState) -> dict[str, Any]:
         options.append(
             {
                 "option_type": "split_buyer_redistribution",
-                "title": f"Split Buyer Redistribution ({len(allocations)} buyers, {matched_kg:.0f} kg)",
+                "title": (
+                    f"Split Buyer Redistribution ({len(allocations)} buyers, "
+                    f"{matched_kg:.0f} kg)"
+                ),
                 "summary": (
                     f"Match {matched_kg:.0f} of {state.get('quantity_kg', 0):.0f} kg across "
                     f"{len(allocations)} recorded buyer orders. Requires partner confirmation."
@@ -303,7 +307,13 @@ def verify_outcome_node(state: ShipmentRescueState) -> dict[str, Any]:
     """Close rescue case strictly when verification passed; else escalate."""
     started = time.perf_counter()
     passed = state.get("verification_passed")
-    outcome = "closed" if passed is True else "awaiting_verification" if passed is None else "escalated"
+    outcome = (
+        "closed"
+        if passed is True
+        else "awaiting_verification"
+        if passed is None
+        else "escalated"
+    )
     return {
         "case_outcome": outcome,
         "trace": _append_trace(

@@ -138,7 +138,9 @@ def get_shipment_detail(
     return ShipmentDetailResponse(
         **base,
         latest_gps=GpsEventResponse.model_validate(latest_gps) if latest_gps else None,
-        latest_sensor=SensorReadingResponse.model_validate(latest_sensor) if latest_sensor else None,
+        latest_sensor=(
+            SensorReadingResponse.model_validate(latest_sensor) if latest_sensor else None
+        ),
     )
 
 

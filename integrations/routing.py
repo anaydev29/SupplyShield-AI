@@ -90,7 +90,9 @@ class RoutingAdapter:
                 "estimated_minutes": bypass_min,
                 "estimated_fuel_cost_inr": round(bypass_km * self.fuel_cost_per_km_inr, 2),
                 "time_saved_minutes": max(0, effective_direct_min - bypass_min),
-                "source": "synthetic_estimate" if source == "synthetic_estimate" else "osrm_derived",
+                "source": (
+                    "synthetic_estimate" if source == "synthetic_estimate" else "osrm_derived"
+                ),
                 "coordinates": [[origin_lng, origin_lat], [mid_lng, mid_lat], [dest_lng, dest_lat]],
             },
         ]

@@ -147,7 +147,10 @@ def test_shipment_org_isolation_and_rbac(client: TestClient) -> None:
     assert shipment_resp.status_code == 201, shipment_resp.text
     shipment = shipment_resp.json()
 
-    assert client.get(f"/api/v1/shipments/{shipment['id']}", headers=_hdr(token_b)).status_code == 403
+    assert (
+        client.get(f"/api/v1/shipments/{shipment['id']}", headers=_hdr(token_b)).status_code
+        == 403
+    )
     assert client.get("/api/v1/shipments", headers=_hdr(token_b)).json() == []
 
     # Viewer cannot create shipments or post telemetry

@@ -179,8 +179,14 @@ def test_full_approve_notify_verify_close_and_audit(client: TestClient) -> None:
         json={"quantity_verified_kg": 4950.0, "quality_passed": True, "notes": "Grade A intact"},
     )
     assert verified.status_code == 200, verified.text
-    assert client.get(f"/api/v1/rescue-cases/{case_id}", headers=_hdr(tok_a)).json()["status"] == "closed"
-    assert client.get(f"/api/v1/shipments/{shipment_id}", headers=_hdr(tok_a)).json()["status"] == "delivered"
+    assert (
+        client.get(f"/api/v1/rescue-cases/{case_id}", headers=_hdr(tok_a)).json()["status"]
+        == "closed"
+    )
+    assert (
+        client.get(f"/api/v1/shipments/{shipment_id}", headers=_hdr(tok_a)).json()["status"]
+        == "delivered"
+    )
 
     # Audit logs strictly org-scoped and contain full lifecycle actions
     audit_a = client.get("/api/v1/audit-logs", headers=_hdr(tok_a)).json()
