@@ -1,0 +1,42 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+apps/web/.next/
+apps/web/out/
+npm-debug.log*
+pnpm-debug.log*
+
+# Local runtime data & ML artifacts
+data/local/
+data/uploads/
+data/osrm/
+ml/artifacts/
+*.sqlite
+*.db
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
