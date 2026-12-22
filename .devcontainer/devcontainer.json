@@ -1,0 +1,25 @@
+{
+  "name": "SupplyShield AI (Python 3.10 + Node 22)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.10",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [3000, 8000],
+  "portsAttributes": {
+    "3000": { "label": "Next.js Command Center" },
+    "8000": { "label": "FastAPI Docs (/docs)" }
+  },
+  "postCreateCommand": "cp -n .env.example .env || true && cp -n apps/web/.env.local.example apps/web/.env.local || true && pip install './backend[dev,ml,agents]' && npm --prefix apps/web install",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "dbaeumer.vscode-eslint",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  }
+}
