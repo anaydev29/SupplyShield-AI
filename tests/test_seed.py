@@ -31,3 +31,15 @@ def test_seed_records_marked_synthetic_demo(db_session: Session) -> None:
     assert all(w.data_source == DataSource.SYNTHETIC_DEMO for w in warehouses)
     assert all(b.data_source == DataSource.SYNTHETIC_DEMO for b in buyers)
     assert sum(o.requested_qty_kg for o in orders) == 1000.0
+
+
+def test_seeded_demo_admins_have_valid_argon2_hashes(db_session: Session) -> None:
+    from app.db.seed import DEMO_ADMIN_PASSWORD
+    from app.models import User
+    from app.security.passwords import verify_password
+
+    seed_demo_data(db_session)
+    admins = db_session.query(User).all()
+    assert len(admins) == 2
+    assert all(u.hashed_password.startswith("$argon2id$") for u in admins)
+    assert all(verify_password(DEMO_ADMIN_PASSWORD, u.hashed_password) for u in admins)
