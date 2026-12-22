@@ -1,3 +1,9 @@
-# `rag` — Food-Handling Knowledge Base (Optional Extension)
+# `rag` — Food-Handling Knowledge Base (Local Cited RAG)
 
-Planned for **Stage 11**: Ingestion and cited retrieval over public guidance (e.g., FSSAI / FAO storage guidelines) using `Docling`/`pypdf`, local `BGE` embeddings, and `Qdrant` (or `pgvector`).
+Implemented **Stage 11**:
+- `corpus/` — Reference post-harvest guides (tomato, potato, leafy greens) clearly marked non-binding
+- `chunker.py` — Heading-aware Markdown chunker preserving section citations
+- `retriever.py` — Offline zero-dependency TF-IDF cosine retriever (Qdrant-ready interface)
+- `service.py` — `query_food_guidance()` attaching FSSAI/FAO non-binding disclaimers
+
+Exposed via `GET /api/v1/knowledge/search?q=<query>&product=<name>` and MCP tool `search_food_guidance`.
