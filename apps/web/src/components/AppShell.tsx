@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Bot, FileCheck2, MapPin, Shield, Warehouse } from "lucide-react";
+import { Activity, Bot, FileCheck2, MapPin, Sprout, Warehouse } from "lucide-react";
 import { DemoDataBadge } from "./DemoDataBadge";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_ITEMS = [
   { href: "/", label: "Command Center", icon: Activity },
@@ -17,16 +18,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0b1220] text-slate-100">
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b1220]/95 backdrop-blur">
+    <div className="flex min-h-screen flex-col">
+      <header
+        className="sticky top-0 z-30 border-b agri-border backdrop-blur-md"
+        style={{ background: "var(--bg-header)" }}
+      >
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
-              <Shield className="h-5 w-5" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/15 text-emerald-700 ring-1 ring-emerald-600/30 dark:text-emerald-300">
+              <Sprout className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-sm font-semibold leading-tight text-white">SupplyShield AI</div>
-              <div className="text-[11px] text-slate-400">Rescue Command Center</div>
+              <div className="text-sm font-bold leading-tight agri-text-primary">
+                SupplyShield AI
+              </div>
+              <div className="text-[11px] agri-text-secondary">
+                Agri Cold-Chain Rescue Network
+              </div>
             </div>
           </Link>
 
@@ -40,8 +48,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                     active
-                      ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30"
-                      : "text-slate-400 hover:bg-slate-800/60 hover:text-slate-200"
+                      ? "bg-emerald-600/15 text-emerald-800 ring-1 ring-emerald-600/35 dark:text-emerald-300"
+                      : "agri-text-secondary hover:bg-emerald-600/10"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -51,11 +59,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <DemoDataBadge />
+            <ThemeToggle />
             <Link
               href="/login"
-              className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-emerald-500/50 hover:text-emerald-300"
+              className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-600"
             >
               Sign In
             </Link>
@@ -65,7 +74,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-6">{children}</main>
 
-      <footer className="border-t border-slate-800/80 px-6 py-3 text-center text-[11px] text-slate-500">
+      <footer
+        className="border-t agri-border px-6 py-3 text-center text-[11px] agri-text-muted backdrop-blur-sm"
+        style={{ background: "var(--bg-header)" }}
+      >
         Open-source Apache-2.0 · Relative spoilage-risk estimates do NOT establish microbiological
         food safety. All demo capacities, prices, and commitments are synthetic placeholders.
       </footer>
