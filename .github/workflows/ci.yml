@@ -48,7 +48,7 @@ jobs:
           pip install "./backend[dev]"
 
       - name: Run Ruff linter
-        run: ruff check backend tests
+        run: ruff check backend simulators tests
 
       - name: Run Pytest suite
         run: pytest
