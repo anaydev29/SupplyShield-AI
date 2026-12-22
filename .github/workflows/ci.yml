@@ -45,7 +45,7 @@ jobs:
       - name: Install backend and dev dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install "./backend[dev]"
+          pip install "./backend[dev,ml,agents]"
 
       - name: Run Ruff linter
         run: ruff check backend agents ml rag simulators integrations tests
