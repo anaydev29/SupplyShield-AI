@@ -2,7 +2,18 @@
 
 from fastapi import APIRouter
 
-from app.api.v1 import auth, health, organizations, products, risk, shipments, users
+from app.api.v1 import (
+    auth,
+    buyers,
+    health,
+    organizations,
+    products,
+    risk,
+    routes,
+    shipments,
+    users,
+    warehouses,
+)
 
 api_v1_router = APIRouter()
 api_v1_router.include_router(health.router)
@@ -12,3 +23,6 @@ api_v1_router.include_router(users.router)
 api_v1_router.include_router(products.router)
 api_v1_router.include_router(shipments.router)
 api_v1_router.include_router(risk.router)
+api_v1_router.include_router(warehouses.router)
+api_v1_router.include_router(buyers.router)
+api_v1_router.include_router(routes.router)
