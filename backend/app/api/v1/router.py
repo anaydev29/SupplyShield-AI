@@ -7,6 +7,7 @@ from app.api.v1 import (
     auth,
     buyers,
     health,
+    knowledge,
     organizations,
     products,
     rescue,
@@ -30,3 +31,4 @@ api_v1_router.include_router(buyers.router)
 api_v1_router.include_router(routes.router)
 api_v1_router.include_router(rescue.router)
 api_v1_router.include_router(audit.router)
+api_v1_router.include_router(knowledge.router)
