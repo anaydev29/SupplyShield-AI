@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  --bg-obsidian: #0b1220;
+  --bg-panel: #111a2c;
+  --bg-panel-hover: #162238;
+  --border-subtle: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent-emerald: #10b981;
+  --accent-teal: #0f766e;
+  --accent-amber: #f59e0b;
+  --accent-danger: #ef4444;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
