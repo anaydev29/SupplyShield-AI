@@ -17,8 +17,8 @@ export default function WarehousesPage() {
     <AppShell>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-white">Cold-Storage Capacity Explorer</h1>
-          <p className="text-xs text-slate-400">
+          <h1 className="text-lg font-bold agri-text-primary">Cold-Storage Capacity Explorer</h1>
+          <p className="text-xs agri-text-secondary">
             PostGIS radius & temperature-zone compatibility search (`GET /api/v1/warehouses/nearby`)
           </p>
         </div>
@@ -28,10 +28,10 @@ export default function WarehousesPage() {
               key={item}
               type="button"
               onClick={() => setZone(item)}
-              className={`rounded-lg border px-2.5 py-1 text-xs capitalize transition ${
+              className={`rounded-lg border px-2.5 py-1 text-xs font-medium capitalize transition ${
                 zone === item
-                  ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-300"
-                  : "border-slate-700 text-slate-400 hover:text-slate-200"
+                  ? "border-emerald-600 bg-emerald-600/15 text-emerald-800 dark:text-emerald-300"
+                  : "agri-border agri-card agri-text-secondary hover:border-emerald-600/40"
               }`}
             >
               {item}
@@ -44,47 +44,44 @@ export default function WarehousesPage() {
         {filtered.map((wh) => {
           const pctFree = Math.round((wh.availableCapacityKg / wh.totalCapacityKg) * 100);
           return (
-            <div
-              key={wh.id}
-              className="rounded-xl border border-slate-800 bg-[#111a2c] p-4"
-            >
+            <div key={wh.id} className="agri-card rounded-2xl p-4 shadow-sm">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-white">{wh.name}</h2>
-                  <p className="text-xs text-slate-400">
+                  <h2 className="text-sm font-semibold agri-text-primary">{wh.name}</h2>
+                  <p className="text-xs agri-text-secondary">
                     {wh.city} · {wh.distanceKm} km away
                   </p>
                 </div>
-                <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[10px] font-semibold uppercase text-emerald-300">
+                <span className="rounded-md bg-emerald-600/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-emerald-800 dark:text-emerald-300">
                   {wh.tempZone}
                 </span>
               </div>
 
               <div className="mt-4">
                 <div className="mb-1 flex justify-between text-xs">
-                  <span className="text-slate-400">Available Capacity</span>
-                  <span className="font-semibold text-white">
+                  <span className="agri-text-secondary">Available Capacity</span>
+                  <span className="font-semibold agri-text-primary">
                     {wh.availableCapacityKg.toLocaleString("en-IN")} /{" "}
                     {wh.totalCapacityKg.toLocaleString("en-IN")} kg
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
-                  <div className="h-full bg-emerald-500" style={{ width: `${pctFree}%` }} />
+                <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-950/15 dark:bg-slate-800">
+                  <div className="h-full bg-emerald-600" style={{ width: `${pctFree}%` }} />
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between text-[11px] text-slate-400">
+              <div className="mt-4 flex items-center justify-between text-[11px] agri-text-secondary">
                 <span>₹{wh.costPerKgDayInr.toFixed(2)} / kg / day</span>
                 <DemoDataBadge label={wh.dataSource.toUpperCase()} />
               </div>
-              <p className="mt-2 text-[10px] text-slate-500">Verified at: {wh.verifiedAt}</p>
+              <p className="mt-2 text-[10px] agri-text-muted">Verified at: {wh.verifiedAt}</p>
             </div>
           );
         })}
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-slate-800 bg-[#111a2c] p-8 text-center text-xs text-slate-400">
+        <div className="agri-card rounded-2xl p-8 text-center text-xs agri-text-secondary">
           No demo warehouses registered for temperature zone &ldquo;{zone}&rdquo;.
         </div>
       ) : null}

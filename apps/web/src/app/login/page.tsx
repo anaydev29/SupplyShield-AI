@@ -36,57 +36,74 @@ export default function LoginPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto mt-10 max-w-md rounded-xl border border-slate-800 bg-[#111a2c] p-6">
-        <h1 className="text-lg font-semibold text-white">Sign in to SupplyShield AI</h1>
-        <p className="mt-1 text-xs text-slate-400">
-          Connects to FastAPI (`POST /api/v1/auth/login`) with Argon2id + JWT RBAC
-        </p>
+      <div className="agri-card mx-auto mt-8 grid max-w-3xl overflow-hidden rounded-2xl shadow-md md:grid-cols-[1.05fr_1fr]">
+        <div className="relative hidden min-h-[340px] md:block">
+          <img
+            src="/images/stage-farm-harvest.jpg"
+            alt="Freshly harvested tomatoes sorted into crates"
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-emerald-950/90 via-emerald-950/35 to-transparent p-5 text-white">
+            <h2 className="text-base font-bold">Protect Every Harvest</h2>
+            <p className="mt-1 text-xs text-emerald-100">
+              Monitor cold-chain risk, match cold storage & buyers, and approve rescues with full
+              transparency.
+            </p>
+          </div>
+        </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3.5">
-          <label className="flex flex-col gap-1 text-xs text-slate-300">
-            Email
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-[#0d1626] px-3 py-2 text-sm text-white outline-none focus:border-emerald-500"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-xs text-slate-300">
-            Password
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter password"
-              className="rounded-lg border border-slate-700 bg-[#0d1626] px-3 py-2 text-sm text-white outline-none focus:border-emerald-500"
-            />
-          </label>
+        <div className="p-6">
+          <h1 className="text-lg font-bold agri-text-primary">Sign in to SupplyShield AI</h1>
+          <p className="mt-1 text-xs agri-text-secondary">
+            Connects to FastAPI (`POST /api/v1/auth/login`) with Argon2id + JWT RBAC
+          </p>
 
-          {error ? (
-            <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
-              {error}
-            </div>
-          ) : null}
+          <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3.5">
+            <label className="flex flex-col gap-1 text-xs agri-text-secondary">
+              Email
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="agri-card-muted rounded-lg px-3 py-2 text-sm agri-text-primary outline-none focus:border-emerald-600"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-xs agri-text-secondary">
+              Password
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter password"
+                className="agri-card-muted rounded-lg px-3 py-2 text-sm agri-text-primary outline-none focus:border-emerald-600"
+              />
+            </label>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-60"
-          >
-            {loading ? "Signing in..." : "Sign In"}
-          </button>
+            {error ? (
+              <div className="rounded-lg border border-red-600/40 bg-red-500/15 px-3 py-2 text-xs text-red-800 dark:text-red-300">
+                {error}
+              </div>
+            ) : null}
 
-          <button
-            type="button"
-            onClick={() => router.push("/")}
-            className="rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800"
-          >
-            Continue in Demo Mode (No Backend Required)
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={loading}
+              className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-600 disabled:opacity-60"
+            >
+              {loading ? "Signing in..." : "Sign In"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => router.push("/")}
+              className="agri-card-muted rounded-lg px-4 py-2 text-xs font-medium agri-text-primary transition hover:opacity-85"
+            >
+              Continue in Demo Mode (No Backend Required)
+            </button>
+          </form>
+        </div>
       </div>
     </AppShell>
   );
