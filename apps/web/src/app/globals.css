@@ -1,21 +1,112 @@
 @import "tailwindcss";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
+/* Enable class-based dark mode toggle (.dark on <html>) in Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Agricultural Light Mode (Fresh Harvest Daylight — Default) */
 :root {
-  --bg-obsidian: #0b1220;
-  --bg-panel: #111a2c;
-  --bg-panel-hover: #162238;
-  --border-subtle: #1e293b;
-  --text-primary: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent-emerald: #10b981;
-  --accent-teal: #0f766e;
-  --accent-amber: #f59e0b;
-  --accent-danger: #ef4444;
+  --bg-canvas: #f4f7f1;
+  --bg-surface: rgba(255, 255, 255, 0.90);
+  --bg-surface-solid: #ffffff;
+  --bg-surface-muted: #ebf2e5;
+  --bg-header: rgba(248, 251, 245, 0.86);
+  --border-subtle: #cfe0c3;
+  --text-primary: #14271b;
+  --text-secondary: #435e4c;
+  --text-muted: #627d6b;
+  --accent-leaf: #15803d;
+  --accent-leaf-soft: rgba(21, 128, 61, 0.12);
+  --accent-harvest: #b45309;
+  --accent-harvest-soft: rgba(180, 83, 9, 0.12);
+  --bg-scrim: linear-gradient(
+    180deg,
+    rgba(244, 247, 241, 0.80) 0%,
+    rgba(240, 246, 234, 0.88) 45%,
+    rgba(244, 247, 241, 0.94) 100%
+  );
+  --bg-photo-opacity: 0.36;
+}
+
+/* Agricultural Dark Mode (Deep Soil & Forest Emerald Night) */
+.dark {
+  --bg-canvas: #07120c;
+  --bg-surface: rgba(13, 28, 20, 0.86);
+  --bg-surface-solid: #0f2117;
+  --bg-surface-muted: rgba(19, 41, 29, 0.9);
+  --bg-header: rgba(8, 20, 14, 0.84);
+  --border-subtle: #214431;
+  --text-primary: #ecfdf3;
+  --text-secondary: #a8c7b3;
+  --text-muted: #7da18b;
+  --accent-leaf: #22c55e;
+  --accent-leaf-soft: rgba(34, 197, 94, 0.14);
+  --accent-harvest: #f59e0b;
+  --accent-harvest-soft: rgba(245, 158, 11, 0.16);
+  --bg-scrim: linear-gradient(
+    180deg,
+    rgba(7, 18, 12, 0.72) 0%,
+    rgba(7, 18, 12, 0.84) 50%,
+    rgba(7, 18, 12, 0.93) 100%
+  );
+  --bg-photo-opacity: 0.42;
 }
 
 body {
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Fixed atmospheric agricultural farmland backdrop (softly blurred user farm photo) */
+.agri-backdrop {
+  position: fixed;
+  inset: -24px;
+  z-index: -2;
+  background-image: url("/images/stage-farm-harvest.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(10px) saturate(1.1);
+  transform: scale(1.06);
+  opacity: var(--bg-photo-opacity);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.agri-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-scrim);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+/* Reusable semantic glass cards */
+.agri-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+}
+
+.agri-card-muted {
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.agri-text-primary {
+  color: var(--text-primary);
+}
+
+.agri-text-secondary {
+  color: var(--text-secondary);
+}
+
+.agri-text-muted {
+  color: var(--text-muted);
+}
+
+.agri-border {
+  border-color: var(--border-subtle);
 }
