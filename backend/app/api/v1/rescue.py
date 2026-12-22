@@ -3,15 +3,21 @@
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
+from app.db.enums import UserRole
 from app.db.session import get_db
 from app.models.tenancy import User
 from app.schemas.rescue import (
+    ApprovalActionRequest,
+    ApprovalResponse,
+    InspectionResponse,
     RescueCaseCreateRequest,
     RescueCaseDetailResponse,
     RescueCaseResponse,
     RunAgentResponse,
+    VerifyOutcomeRequest,
 )
-from app.security.dependencies import get_current_user
+from app.security.dependencies import get_current_user, require_roles
+from app.services.approval_service import decide_rescue_case, verify_rescue_case
 from app.services.rescue_service import (
     create_rescue_case,
     get_rescue_case_detail,
@@ -76,3 +82,35 @@ def run_agent_endpoint(
         case_id=case_id,
         risk_threshold=risk_threshold,
     )
+
+
+@router.post(
+    "/{case_id}/approve",
+    response_model=ApprovalResponse,
+    summary="Approve, modify, or reject a rescue recommendation (ops_admin only)",
+)
+def approve_case_endpoint(
+    case_id: str,
+    payload: ApprovalActionRequest,
+    current_user: User = Depends(require_roles(UserRole.OPS_ADMIN)),
+    db: Session = Depends(get_db),
+) -> ApprovalResponse:
+    approval = decide_rescue_case(db, actor=current_user, case_id=case_id, payload=payload)
+    return ApprovalResponse.model_validate(approval)
+
+
+@router.post(
+    "/{case_id}/verify",
+    response_model=InspectionResponse,
+    summary="Verify delivery outcome and close case only if quality check passed",
+)
+def verify_case_endpoint(
+    case_id: str,
+    payload: VerifyOutcomeRequest,
+    current_user: User = Depends(
+        require_roles(UserRole.OPS_ADMIN, UserRole.WAREHOUSE_MANAGER, UserRole.BUYER)
+    ),
+    db: Session = Depends(get_db),
+) -> InspectionResponse:
+    inspection = verify_rescue_case(db, actor=current_user, case_id=case_id, payload=payload)
+    return InspectionResponse.model_validate(inspection)
