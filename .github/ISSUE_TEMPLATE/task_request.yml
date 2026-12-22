@@ -1,0 +1,39 @@
+name: Task / Contribution Request
+description: Request a scoped implementation, documentation, or testing task
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Interested in contributing? Comment to request **assignment** and wait for maintainer confirmation before writing code.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Module Area
+      options:
+        - backend
+        - frontend
+        - agentic-ai
+        - machine-learning
+        - database
+        - testing
+        - security
+        - documentation
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Task Objective
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] ...
+        - [ ] Unit/integration tests pass
+        - [ ] Docs updated if needed
+    validations:
+      required: true

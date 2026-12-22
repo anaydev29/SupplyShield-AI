@@ -1,0 +1,41 @@
+name: Feature Request
+description: Propose a new feature or improvement aligned with zero-cost open-source goals
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please confirm the proposal keeps **SupplyShield AI** local-first and zero-mandatory-cost. Wait for maintainer assignment before implementing.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What real supply-chain or contributor problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+    validations:
+      required: true
+  - type: textarea
+    id: license_check
+    attributes:
+      label: License & Cost Check
+      description: List any new libraries/APIs, their license (prefer Apache-2.0 / MIT / BSD), and whether they run locally for free.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] ...
+        - [ ] Tests added/updated

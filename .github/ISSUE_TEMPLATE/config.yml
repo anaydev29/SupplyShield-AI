@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Report
+    url: https://github.com/rajshekharbind/SupplyShield-AI/security/advisories/new
+    about: Please report security issues privately rather than in a public issue.
+  - name: Contributing Guidelines
+    url: https://github.com/rajshekharbind/SupplyShield-AI/blob/main/CONTRIBUTING.md
+    about: Read our issue-assignment workflow before starting work.
