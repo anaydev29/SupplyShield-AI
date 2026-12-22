@@ -1,0 +1,130 @@
+# =============================================================================
+# SupplyShield AI — Local-First Docker Compose (Zero Mandatory Cost)
+# Default core profile runs PostgreSQL+PostGIS, Valkey, Mosquitto, Mailpit,
+# FastAPI backend, and Celery worker with no paid APIs or cloud services.
+#
+# Optional profiles:
+#   docker compose --profile ai up -d    # Adds Ollama + Qdrant
+#   docker compose --profile geo up -d   # Adds self-hosted OSRM (needs data)
+# =============================================================================
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: supplyshield-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-supplyshield}
+      POSTGRES_USER: ${POSTGRES_USER:-supplyshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-supplyshield_local_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init-postgis.sql:/docker-entrypoint-initdb.d/01-init-postgis.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-supplyshield} -d ${POSTGRES_DB:-supplyshield}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: supplyshield-valkey
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - valkeydata:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: supplyshield-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquittodata:/mosquitto/data
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: supplyshield-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # Web UI
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: supplyshield-backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-supplyshield}:${POSTGRES_PASSWORD:-supplyshield_local_dev}@postgres:5432/${POSTGRES_DB:-supplyshield}
+      VALKEY_URL: redis://valkey:6379/0
+      CELERY_BROKER_URL: redis://valkey:6379/1
+      CELERY_RESULT_BACKEND: redis://valkey:6379/2
+      MQTT_HOST: mosquitto
+      SMTP_HOST: mailpit
+      OLLAMA_BASE_URL: http://ollama:11434
+      OSRM_BASE_URL: http://osrm:5000
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/live')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: supplyshield-ollama
+    profiles: ["ai"]
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollamadata:/root/.ollama
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: supplyshield-qdrant
+    profiles: ["ai"]
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrantdata:/qdrant/storage
+
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    container_name: supplyshield-osrm
+    profiles: ["geo"]
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/osrm:/data:ro
+    command: ["osrm-routed", "--algorithm", "mld", "/data/region.osrm"]
+
+volumes:
+  pgdata:
+  valkeydata:
+  mosquittodata:
+  ollamadata:
+  qdrantdata:
