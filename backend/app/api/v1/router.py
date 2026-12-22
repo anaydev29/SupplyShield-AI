@@ -8,6 +8,7 @@ from app.api.v1 import (
     health,
     organizations,
     products,
+    rescue,
     risk,
     routes,
     shipments,
@@ -26,3 +27,4 @@ api_v1_router.include_router(risk.router)
 api_v1_router.include_router(warehouses.router)
 api_v1_router.include_router(buyers.router)
 api_v1_router.include_router(routes.router)
+api_v1_router.include_router(rescue.router)
