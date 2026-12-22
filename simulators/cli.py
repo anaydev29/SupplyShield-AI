@@ -21,18 +21,21 @@ def _publish_http(base_url: str, shipment_id: str, token: str, frames: list[dict
             method="POST",
         )
         with urllib.request.urlopen(req, timeout=10) as resp:
-            print(f"HTTP {resp.status}: temp={frame['temperature_c']}C fault={frame['reefer_fault']}")
+            print(
+                f"HTTP {resp.status}: temp={frame['temperature_c']}C "
+                f"fault={frame['reefer_fault']}"
+            )
 
 
 def _publish_mqtt(host: str, port: int, topic: str, frames: list[dict]) -> None:
     try:
         import paho.mqtt.publish as publish
-    except ImportError:
+    except ImportError as exc:
         print(
             "paho-mqtt is not installed. Run: pip install './backend[iot]'",
             file=sys.stderr,
         )
-        raise SystemExit(1)
+        raise SystemExit(1) from exc
 
     for frame in frames:
         publish.single(topic, payload=json.dumps(frame), hostname=host, port=port)
