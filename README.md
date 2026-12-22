@@ -96,13 +96,27 @@ Full verified licenses, API limits, and free alternatives are documented in [doc
 
 ---
 
-## Quick Start *(Coming in Stage 3)*
+## Quick Start
 
+### Option A — Local Python (Zero Docker Required for Backend Tests)
 ```bash
 git clone https://github.com/rajshekharbind/SupplyShield-AI.git
 cd SupplyShield-AI
 cp .env.example .env
-# Stage 3 adds docker-compose.yml (Core profile: Postgres+PostGIS, Valkey, Mosquitto, Mailpit)
+pip install "./backend[dev]"
+alembic -c backend/alembic.ini upgrade head
+PYTHONPATH=backend python -m app.db.seed
+pytest
+uvicorn app.main:app --app-dir backend --reload --port 8000
+```
+Open `http://127.0.0.1:8000/docs` for interactive OpenAPI docs.
+
+### Option B — Docker Compose (PostgreSQL 16 + PostGIS + Valkey + Mosquitto + Mailpit)
+```bash
+docker compose up -d
+# Optional profiles:
+# docker compose --profile ai up -d    # Adds Ollama + Qdrant
+# docker compose --profile geo up -d   # Adds self-hosted OSRM (needs data/osrm/region.osrm)
 ```
 
 ---
