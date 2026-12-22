@@ -20,15 +20,15 @@ export function RescueApprovalCard({
   );
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-[#111a2c] p-4">
+    <div className="agri-card flex flex-col gap-3 rounded-2xl p-4 shadow-sm">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold text-white">AI Rescue Recommendation</h2>
-          <p className="text-[11px] text-slate-400">
+          <h2 className="text-sm font-semibold agri-text-primary">AI Rescue Recommendation</h2>
+          <p className="text-[11px] agri-text-secondary">
             Case {caseCode} · Approval required before dispatch
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-300">
+        <span className="inline-flex items-center gap-1 rounded-md border border-amber-600/35 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
           <AlertTriangle className="h-3 w-3" />
           HITL Gate
         </span>
@@ -42,23 +42,23 @@ export function RescueApprovalCard({
               key={opt.id}
               type="button"
               onClick={() => setSelectedId(opt.id)}
-              className={`rounded-lg border p-3 text-left transition ${
+              className={`rounded-xl border p-3 text-left transition ${
                 active
-                  ? "border-emerald-500/70 bg-emerald-500/10"
-                  : "border-slate-800 bg-[#0d1626] hover:border-slate-700"
+                  ? "border-emerald-600 bg-emerald-600/12 ring-1 ring-emerald-600/30"
+                  : "agri-border agri-card-muted hover:border-emerald-600/40"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-white">{opt.title}</span>
+                <span className="text-xs font-semibold agri-text-primary">{opt.title}</span>
                 {opt.recommended ? (
-                  <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+                  <span className="rounded bg-emerald-600/20 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300">
                     Recommended
                   </span>
                 ) : null}
               </div>
-              <p className="mt-1 text-[11px] text-slate-400">{opt.summary}</p>
+              <p className="mt-1 text-[11px] agri-text-secondary">{opt.summary}</p>
               <div className="mt-2 flex items-center justify-between text-[11px]">
-                <span className="font-medium text-slate-200">
+                <span className="font-semibold agri-text-primary">
                   Est. ₹{opt.estimatedCostInr.toLocaleString("en-IN")}
                 </span>
                 <RiskScorePill level={opt.relativeRisk} />
@@ -72,10 +72,10 @@ export function RescueApprovalCard({
         <div
           className={`rounded-lg border px-3 py-2 text-xs ${
             decision === "approved"
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+              ? "border-emerald-600/40 bg-emerald-500/15 text-emerald-900 dark:text-emerald-300"
               : decision === "rejected"
-                ? "border-red-500/40 bg-red-500/10 text-red-300"
-                : "border-amber-500/40 bg-amber-500/10 text-amber-300"
+                ? "border-red-600/40 bg-red-500/15 text-red-900 dark:text-red-300"
+                : "border-amber-600/40 bg-amber-500/15 text-amber-900 dark:text-amber-300"
           }`}
         >
           Demo preview recorded: <strong className="uppercase">{decision}</strong> (sign in to
@@ -87,7 +87,7 @@ export function RescueApprovalCard({
         <button
           type="button"
           onClick={() => setDecision("approved")}
-          className="inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
+          className="inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-700 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-600"
         >
           <CheckCircle2 className="h-3.5 w-3.5" />
           Approve
@@ -95,7 +95,7 @@ export function RescueApprovalCard({
         <button
           type="button"
           onClick={() => setDecision("review")}
-          className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+          className="agri-card-muted inline-flex items-center justify-center gap-1 rounded-lg px-3 py-2 text-xs font-medium agri-text-primary transition hover:opacity-85"
         >
           <Eye className="h-3.5 w-3.5" />
           Review
@@ -103,14 +103,14 @@ export function RescueApprovalCard({
         <button
           type="button"
           onClick={() => setDecision("rejected")}
-          className="inline-flex items-center justify-center gap-1 rounded-lg border border-red-500/50 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-300 transition hover:bg-red-500/20"
+          className="inline-flex items-center justify-center gap-1 rounded-lg border border-red-600/40 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-700 transition hover:bg-red-500/20 dark:text-red-300"
         >
           <XCircle className="h-3.5 w-3.5" />
           Reject
         </button>
       </div>
 
-      <p className="border-t border-slate-800 pt-2 text-[10px] text-slate-500">
+      <p className="border-t agri-border pt-2 text-[10px] agri-text-muted">
         Agent trace: Supervisor → IoT Monitor → Spoilage ML → Warehouse → Buyer → Route → Grounding
         Check
       </p>

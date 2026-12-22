@@ -31,10 +31,16 @@ export function TempSparkline({
   const breached = latest > thresholdC;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#111a2c] p-3.5">
+    <div className="agri-card rounded-xl p-3.5 shadow-sm">
       <div className="mb-1.5 flex items-center justify-between text-xs">
-        <span className="font-medium text-slate-200">{label}</span>
-        <span className={breached ? "font-semibold text-red-400" : "font-semibold text-emerald-400"}>
+        <span className="font-semibold agri-text-primary">{label}</span>
+        <span
+          className={
+            breached
+              ? "font-semibold text-red-700 dark:text-red-400"
+              : "font-semibold text-emerald-700 dark:text-emerald-400"
+          }
+        >
           Latest: {latest.toFixed(1)}°C (Max {thresholdC.toFixed(0)}°C)
         </span>
       </div>
@@ -44,15 +50,15 @@ export function TempSparkline({
           y1={threshY}
           x2={width - pad}
           y2={threshY}
-          stroke="#f59e0b"
+          stroke="#d97706"
           strokeDasharray="4 4"
-          strokeWidth={1.2}
+          strokeWidth={1.3}
         />
         <path
           d={linePath}
           fill="none"
-          stroke={breached ? "#ef4444" : "#10b981"}
-          strokeWidth={2.5}
+          stroke={breached ? "#dc2626" : "#15803d"}
+          strokeWidth={2.6}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -61,7 +67,7 @@ export function TempSparkline({
             cx={toX(values.length - 1)}
             cy={toY(latest)}
             r={4}
-            fill={breached ? "#ef4444" : "#10b981"}
+            fill={breached ? "#dc2626" : "#15803d"}
           />
         ) : null}
       </svg>

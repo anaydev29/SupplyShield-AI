@@ -129,7 +129,7 @@ export function CorridorMap({ shipment }: CorridorMapProps) {
   }, [shipment.currentLat, shipment.currentLng, shipment.currentTempC, shipment.riskLevel, shipment.shipmentCode]);
 
   return (
-    <div className="relative h-[340px] w-full overflow-hidden rounded-xl border border-slate-800 bg-[#0d1626]">
+    <div className="agri-card relative h-[340px] w-full overflow-hidden rounded-2xl shadow-sm">
       <div ref={containerRef} className="h-full w-full" />
       <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-2">
         <span className="rounded-md bg-[#0b1220]/85 px-2 py-1 text-[11px] font-medium text-slate-200 ring-1 ring-slate-700">
