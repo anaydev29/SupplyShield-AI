@@ -56,16 +56,25 @@ jobs:
           APP_ENV: test
 
   frontend-checks:
-    name: Frontend Lint & Build
+    name: Frontend Typecheck & Build
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run checks when frontend code is present
-        run: |
-          if [ -f "apps/web/package.json" ]; then
-            echo "Frontend package detected — enable lint/build steps in Stage 10."
-          else
-            echo "No frontend package configured yet (scaffold stage)."
-          fi
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
