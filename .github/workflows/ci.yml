@@ -21,7 +21,7 @@ jobs:
 
       - name: Check required OSS files exist
         run: |
-          for f in README.md LICENSE NOTICE CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md .env.example; do
+          for f in README.md LICENSE NOTICE CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md .env.example docker-compose.yml; do
             test -f "$f" || { echo "Missing required file: $f"; exit 1; }
           done
 
@@ -42,15 +42,18 @@ jobs:
         with:
           python-version: "3.10"
 
-      - name: Run checks when backend code is present
+      - name: Install backend and dev dependencies
         run: |
-          if [ -f "backend/pyproject.toml" ] || [ -f "pyproject.toml" ]; then
-            python -m pip install --upgrade pip ruff pytest
-            ruff check backend agents ml simulators integrations tests || true
-            pytest -q || true
-          else
-            echo "No Python package configured yet (scaffold stage)."
-          fi
+          python -m pip install --upgrade pip
+          pip install "./backend[dev]"
+
+      - name: Run Ruff linter
+        run: ruff check backend tests
+
+      - name: Run Pytest suite
+        run: pytest
+        env:
+          APP_ENV: test
 
   frontend-checks:
     name: Frontend Lint & Build
